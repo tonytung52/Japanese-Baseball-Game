@@ -1,0 +1,262 @@
+# Japanese-Baseball-Game
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 NPB 決戰北國：古林睿煬 vs 歐力士猛牛</title>
+    <style>
+        :root {
+            --fighters-blue: #004161;
+            --fighters-gold: #b3a264;
+            --orix-navy: #000040;
+            --orix-gold: #b08c3e;
+            --bg-light: #f4f7f6;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+            background-color: var(--bg-light);
+            margin: 0;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--fighters-blue), var(--orix-navy));
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: -30px auto 50px;
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .tabs {
+            display: flex;
+            background: #eee;
+            cursor: pointer;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 15px 20px;
+            text-align: center;
+            font-weight: bold;
+            transition: 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab.active {
+            background: var(--white);
+            color: var(--fighters-blue);
+            border-bottom: 3px solid var(--fighters-blue);
+        }
+
+        .tab:hover:not(.active) {
+            background: #e0e0e0;
+        }
+
+        .content {
+            display: none;
+            padding: 30px;
+            line-height: 1.6;
+        }
+
+        .content.active {
+            display: block;
+        }
+
+        .matchup-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .team-box {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        .team-fighters { border-left: 8px solid var(--fighters-blue); }
+        .team-orix { border-left: 8px solid var(--orix-navy); }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .highlight-card {
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 15px;
+            border-left: 5px solid var(--fighters-gold);
+        }
+
+        .prediction-badge {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        @media (max-width: 600px) {
+            .matchup-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>2026 日本職棒例行賽</h1>
+    <p>北海道日本火腿鬥士 vs 歐力士猛牛 | 艾斯康球場</p>
+    <h2>先發投手：古林睿煬 (Ruei-Yang Gu Lin)</h2>
+</header>
+
+<div class="container">
+    <div class="tabs">
+        <div class="tab active" onclick="showTab('lineup')">攻守名單</div>
+        <div class="tab" onclick="showTab('prediction')">勝負預測</div>
+        <div class="tab" onclick="showTab('highlights')">人物亮點</div>
+        <div class="tab" onclick="showTab('strategy')">教練戰術</div>
+        <div class="tab" onclick="showTab('atmosphere')">現場氛圍與媒體</div>
+    </div>
+
+    <!-- 攻守名單 -->
+    <div id="lineup" class="content active">
+        <h3>今日先發陣容 (2026.05.02)</h3>
+        <div class="matchup-grid">
+            <div class="team-box team-fighters">
+                <h4>主隊：日本火腿 (Home)</h4>
+                <table>
+                    <tr><th>順序</th><th>位置</th><th>球員名稱</th></tr>
+                    <tr><td>1</td><td>LF</td><td>西川 遙輝</td></tr>
+                    <tr><td>2</td><td>1B</td><td>清宮 幸太郎</td></tr>
+                    <tr><td>3</td><td>DH</td><td>Franmil Reyes</td></tr>
+                    <tr><td>4</td><td>3B</td><td>郡司 裕也</td></tr>
+                    <tr><td>5</td><td>RF</td><td>萬波 中正</td></tr>
+                    <tr><td>6</td><td>2B</td><td>野村 佑希</td></tr>
+                    <tr><td>7</td><td>CF</td><td>矢澤 宏太</td></tr>
+                    <tr><td>8</td><td>C</td><td>田宮 裕涼</td></tr>
+                    <tr><td>9</td><td>SS</td><td>山縣 秀</td></tr>
+                    <tr style="background:#f0f0f0;"><td>P</td><td>SP</td><td><strong>古林 睿煬</strong></td></tr>
+                </table>
+            </div>
+            <div class="team-box team-orix">
+                <h4>客隊：歐力士 (Away)</h4>
+                <table>
+                    <tr><th>順序</th><th>位置</th><th>球員名稱</th></tr>
+                    <tr><td>1</td><td>3B</td><td>宗 佑磨</td></tr>
+                    <tr><td>2</td><td>CF</td><td>渡部 遼人</td></tr>
+                    <tr><td>3</td><td>LF</td><td>西川 龍馬</td></tr>
+                    <tr><td>4</td><td>1B</td><td>Seymour</td></tr>
+                    <tr><td>5</td><td>DH</td><td>森 友哉</td></tr>
+                    <tr><td>6</td><td>RF</td><td>來田 涼斗</td></tr>
+                    <tr><td>7</td><td>SS</td><td>橫山 聖哉</td></tr>
+                    <tr><td>8</td><td>C</td><td>若月 健矢</td></tr>
+                    <tr><td>9</td><td>2B</td><td>野口 智哉</td></tr>
+                    <tr style="background:#f0f0f0;"><td>P</td><td>SP</td><td>宮城 大彌</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 勝負預測 -->
+    <div id="prediction" class="content">
+        <h3>勝負預測：火腿鬥士稍佔優勢</h3>
+        <p>根據 2026 年開季以來的數據，古林睿煬目前的防禦率維持在優秀的 $2.85$，且其直球均速提升至 $156 \text{ km/h}$，最快曾觸及 $160 \text{ km/h}$。</p>
+        <ul>
+            <li><strong>比分預測：</strong> 火腿 4 - 2 歐力士</li>
+            <li><strong>關鍵因素：</strong> 歐力士主砲森友哉近期對高溫火球的適應力稍降，而古林在本季對陣洋將 Seymour 的三振率高達 $35\%$。</li>
+            <li><strong>勝投預估：</strong> 古林睿煬（預計投 6.2 局失 1 分，勝投候選）。</li>
+        </ul>
+        <div class="prediction-badge">關鍵：牛棚穩定度將決定最終勝負</div>
+    </div>
+
+    <!-- 人物亮點 -->
+    <div id="highlights" class="content">
+        <h3>本場比賽焦點人物</h3>
+        <div class="highlight-card">
+            <h4>【火腿】古林睿煬 - 「台灣的火球傳說」</h4>
+            <p>2026 年是古林在日職的關鍵年。媒體關注他是否能延續「亞洲之虎」的氣勢。他的火球配上日益精進的指叉球，已成為日職打者的噩夢。</p>
+        </div>
+        <div class="highlight-card">
+            <h4>【歐力士】宮城 大彌 - 左投王牌的對決</h4>
+            <p>這場比賽是傳統「強力右投 vs 巧妙左投」的對決。宮城的速差控制將挑戰火腿隊清宮幸太郎與萬波中正的長打火力。</p>
+        </div>
+    </div>
+
+    <!-- 教練戰術 -->
+    <div id="strategy" class="content">
+        <h3>教練贊助與戰略應用</h3>
+        <p><strong>新庄剛志 (BIG BOSS) 戰術：</strong></p>
+        <p>在 2026 球季，火腿隊引進了新型態的數據贊助分析系統。新庄預計會在第 5 局左右啟動「極端防禦佈陣」，針對歐力士的西川龍馬採取左外野深遠防守。</p>
+        <blockquote>
+            「古林的球威足以壓制對手，我們要做的是在他球速下降前，利用具侵略性的跑壘贊助進攻得分。」—— 新庄監督
+        </blockquote>
+        <p><strong>歐力士岸田監督策略：</strong> 預計採取「纏鬥消耗戰」，指示打者在前三局盡量增加古林的用球數，目標是在 90 球後逼出火腿隊不穩的牛棚。</p>
+    </div>
+
+    <!-- 氛圍與媒體 -->
+    <div id="atmosphere" class="content">
+        <h3>現場氛圍與媒體評析</h3>
+        <p><strong>啦啦隊氛圍：</strong><br>「Fighters Girl」在 2026 年推出了全新的互動舞蹈。現場 3 萬名球迷手中揮舞著「古林睿煬專屬應援巾」，台灣加油團的聲音在室內球場迴盪，氛圍極其狂熱。</p>
+        <hr>
+        <p><strong>日職媒體評價：</strong></p>
+        <ul>
+            <li><strong>《體育報知》：</strong> 標題預設為「古林 160km 豪速，歐力士打線完全沉默」。</li>
+            <li><strong>《日刊體育》：</strong> 關注古林與孫易磊的「台灣連線」，預測若古林領先下場，孫易磊有機會在中繼上陣支援。</li>
+            <li><strong>產經新聞：</strong> 評價這場比賽為「黃金週最強台日對戰」，帶動了北海道的觀光熱潮。</li>
+        </ul>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 NPB Data Visualizer - 為古林睿煬加油</p>
+</footer>
+
+<script>
+    function showTab(tabId) {
+        // 隱藏所有內容
+        const contents = document.querySelectorAll('.content');
+        contents.forEach(content => content.classList.remove('active'));
+
+        // 移除所有 Tab 的 active 標籤
+        const tabs = document.querySelectorAll('.tab');
+        tabs.forEach(tab => tab.classList.remove('active'));
+
+        // 顯示點選的內容與 Active 狀態
+        document.getElementById(tabId).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+</script>
+
+</body>
+</html>
